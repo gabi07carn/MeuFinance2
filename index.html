@@ -1,0 +1,88 @@
+<!-- DOCTYPE HTLM, Informa ao navegador que estamos utilizando HTML5 -->
+<!DOCTYPE html>
+<!-- html, inicia o documento -->
+<html>
+<!-- HEAD, Guarda configurações do site -->
+<head>
+    <!-- meta,  serve para fornecer informações e configurações sobre o site ao navegador-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- TITLE,  Define o nome da aba -->
+    <title>Meu Finance</title>
+    <!-- O link, serve para conectar arquivos externos ao HTML -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<!-- BODY, Contém o que aparece no site -->
+<body>
+    <!--Cria o titulo -->
+    <h1>Meu Finance</h1>
+    <!-- Cria o paragrafo -->
+    <p>Bem-vindo ao seu controle financeiro!</p>
+    <!-- script, serve para conectar o arquivo JavaScript ao HTML -->
+    <p>Organize seu dinheiro de forma simples e fácil</p>
+    <script src="script.js"></script>
+
+    <!-- Resumo financeiro -->
+    <!-- h2 cria um subtitulo--> 
+    <h2>Resumo financeiro</h2>
+
+    <!-- Saldo atual -->
+    <!-- antes estava assim <p>Saldo atual: R$ 0,00</p>, mas mudei usando o span -->
+    <p>Saldo atual: R$ <span id="saldoAtual">0.00</span></p>
+
+    <!-- Receitas -->
+    <!-- antes estava assim <p>Receitas: R$ 0,00</p>, mas mudei usando o span, q permite o JavaScript altere somente o valor das receitas, sem modificar o restante do texto.-->
+    <p>Receitas: R$ <span id="totalReceitas">0.00</span></p>
+
+    <!-- Despesas -->
+    <!-- antes estava assim <p>Despesas: R$ 0,00</p>, mas mudei usando o span -->
+    <p>Despesas: R$ <span id="totalDespesas">0.00</span></p>
+
+    <!-- Cadastro de movimentações -->
+    <h2>Nova movimentação</h2>
+
+    <!-- Campo para descrição -->
+    <!-- label, Identifica um campo -->
+    <label for="descricao">Descrição:</label>
+    <!--  input Permite digitar informações -->
+    <input type="text" id="descricao" placeholder="Ex: Salário">
+   
+    <!-- pula linha -->
+    <br><br>
+
+    <!-- Campo para valor -->
+    <label for="valor">Valor:</label>
+    <!-- type="text", mostra um Campo de texto e type="number", mostra um Campo numérico-->
+    <input type="number" id="valor" placeholder="Ex: 1500">
+
+    <br><br>
+
+    <!-- Escolher tipo de movimentação -->
+    <label for="tipo">Tipo:</label>
+    <!-- select, Cria uma lista de opções -->
+    <select id="tipo">
+    <!-- option, Cria uma opção-->
+    <option value="receita">Receita</option>
+    <option value="despesa">Despesa</option>
+    </select>
+
+    <br><br>
+
+    <!-- Botão para adicionar -->
+    <!-- button cria um botão-->
+    <!-- onclick identifica quando o botão é clicado-->
+    <!-- adicionarMovimentacao(): chama uma função do JavaScript -->
+    <!-- () indica que estamos chamando a função-->
+    <button onclick="adicionarMovimentacao()">Adicionar</button>
+
+    <!-- Lista de movimentações -->
+    <h2>Movimentações cadastradas</h2>
+    <!-- ul cria uma lista-->
+    <!-- /ul fecha a lista.-->
+    <!-- id="listaMovimentacoes' identifica essa lista para o JavaScript-->
+    <ul id="listaMovimentacoes"></ul>
+
+
+</body>
+
+</html>
